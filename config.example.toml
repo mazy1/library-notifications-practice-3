@@ -1,0 +1,17 @@
+# Скопируйте этот файл в config.toml. Демо не обращается к внешним сервисам.
+[app]
+mode = "demo" # "live" для отправки через настроенные сервисы
+log_file = "data/notifications.jsonl"
+timeout_seconds = 12
+
+[smtp]
+host = "smtp.example.com"
+port = 587
+security = "starttls" # starttls, ssl или plain для локального тестового SMTP
+username = ""
+password = ""
+sender = "library@example.com"
+
+[telegram]
+token = ""
+api_base = "https://api.telegram.org"
