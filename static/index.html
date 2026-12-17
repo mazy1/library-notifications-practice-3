@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Уведомления библиотеки</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Библиотека</span>
+      </a>
+      <span class="mode" id="mode" hidden></span>
+    </div>
+  </header>
+  <main class="shell workspace">
+    <div class="intro">
+      <h1>Уведомления</h1>
+      <p>Отправляйте сообщения читателям по электронной почте или в Telegram.</p>
+    </div>
+    <div class="columns">
+      <section class="panel composer" aria-labelledby="composer-title">
+        <h2 id="composer-title">Новое уведомление</h2>
+        <form id="notification-form" enctype="multipart/form-data">
+          <fieldset>
+            <legend>Канал отправки</legend>
+            <div class="switcher">
+              <label>
+                <input type="radio" name="channel" value="email" checked>
+                <span><span class="mail-icon" aria-hidden="true"></span>Электронная почта</span>
+              </label>
+              <label>
+                <input type="radio" name="channel" value="telegram">
+                <span><span class="plane-icon" aria-hidden="true"></span>Telegram</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label id="recipient-label" for="recipient">Адрес получателя</label>
+            <input id="recipient" name="recipient" type="email" required maxlength="254"
+                   placeholder="reader@example.com" autocomplete="off" spellcheck="false">
+            <p class="hint" id="recipient-hint" hidden></p>
+          </div>
+          <div class="field" id="subject-group">
+            <label for="subject">Тема письма</label>
+            <input id="subject" name="subject" type="text" required maxlength="200"
+                   placeholder="Например, напоминание о возврате">
+          </div>
+          <div class="field">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" rows="5" required maxlength="12000"
+                      aria-describedby="message-count" placeholder="Напишите текст уведомления"></textarea>
+            <small class="count" id="message-count"></small>
+          </div>
+          <div class="file-row">
+            <label class="file-picker" for="attachment">
+              <span class="clip-icon" aria-hidden="true"></span><span id="file-name">Прикрепить файл</span>
+            </label>
+            <input id="attachment" name="attachment" type="file" aria-describedby="file-limit"
+                   class="visually-hidden">
+            <button type="button" class="remove" id="remove-attachment" hidden aria-label="Убрать файл">×</button>
+            <small class="file-limit" id="file-limit">До 10 МБ</small>
+          </div>
+          <div class="actions">
+            <button class="send" id="send" type="submit" disabled>Отправить <span aria-hidden="true">→</span></button>
+            <p class="result" id="result" role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+      </section>
+      <section class="panel history" aria-labelledby="history-title">
+        <div class="history-heading">
+          <h2 id="history-title">Журнал отправки</h2>
+          <button type="button" id="refresh" class="refresh" aria-label="Обновить журнал" title="Обновить журнал">↻</button>
+        </div>
+        <div class="empty" id="history-state" role="status">Загружаем журнал…</div>
+        <ol class="history-list" id="history-list" aria-label="Последние операции"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
